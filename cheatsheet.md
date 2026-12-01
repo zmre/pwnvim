@@ -156,6 +156,7 @@ Use after an operator (`d`, `c`, `y`) or in visual mode. `a` = around, `i` = ins
 * Toggles
   * `,gtb` toggle current line blame
   * `,gtd` toggle show deleted
+  * `,gtw` toggle line wrap in codediff panes (`:CodeDiffWrap`; for prose)
 
   Motion
   * _action_`ih` select the current git hunk

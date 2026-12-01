@@ -40,6 +40,51 @@ return function()
 
   require("pwnvim.plugins.gitsigns")
   require("pwnvim.plugins.review").init() -- defines :Review / :ReviewSidekick
+
+  -- Line wrapping in codediff panes, for diffing prose. codediff has no option
+  -- for this: it forces 'wrap' off on every BufEnter/WinEnter/BufWinEnter/
+  -- FileType in its panes (lifecycle/session.lua) and again on each render
+  -- (view/render.lua), so a plain `:set wrap` snaps back as soon as you change
+  -- windows. Its reason is that side-by-side alignment is by line, so a long
+  -- paragraph wrapping to different heights in each pane drifts the two sides
+  -- apart until the next unchanged line. That is fine for prose, and the inline
+  -- layout (`t` in a diff) avoids it entirely. The flag is per tab and the
+  -- re-apply is scheduled so it runs after codediff's own autocmd.
+  local function codediff_set_wrap(on)
+    local ok, lifecycle = pcall(require, "codediff.ui.lifecycle")
+    if not ok then
+      return
+    end
+    local orig, mod = lifecycle.get_windows(vim.api.nvim_get_current_tabpage())
+    for _, win in ipairs({ orig, mod }) do
+      if win and vim.api.nvim_win_is_valid(win) then
+        vim.wo[win].wrap = on
+      end
+    end
+  end
+  vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter", "WinEnter", "FileType" }, {
+    group = vim.api.nvim_create_augroup("PwnvimCodeDiffWrap", { clear = true }),
+    callback = function()
+      if vim.t.pwnvim_codediff_wrap then
+        vim.schedule(function() codediff_set_wrap(true) end)
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd("User", {
+    group = "PwnvimCodeDiffWrap",
+    pattern = { "CodeDiffOpen", "CodeDiffFileSelect" },
+    callback = function()
+      if vim.t.pwnvim_codediff_wrap then
+        vim.schedule(function() codediff_set_wrap(true) end)
+      end
+    end,
+  })
+  vim.api.nvim_create_user_command("CodeDiffWrap", function()
+    local on = not vim.t.pwnvim_codediff_wrap
+    vim.t.pwnvim_codediff_wrap = on or nil
+    codediff_set_wrap(on)
+  end, { desc = "Toggle line wrapping in this tab's codediff panes" })
+  vim.keymap.set("n", "<leader>gtw", "<cmd>CodeDiffWrap<cr>", { desc = "Toggle wrap in codediff panes" })
   vim.g.git_worktree = {
     change_directory_command = "lcd",
     update_on_change = true,
