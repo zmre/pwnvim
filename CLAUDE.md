@@ -50,6 +50,7 @@ GitHub Actions runs on push/PR to main:
    - `llms.lua` - CodeCompanion AI integration; `llmcli.lua` - sidekick.nvim AI CLI launcher; `agentic.lua` - ACP AI chat sidebar
    - `review.lua` - Code review: typed, per-branch comments over codediff (`:Review`, `,cr*`). Self-contained, no plugin behind it
    - `notes.lua` - Zettelkasten/zk, render-markdown
+   - `presenting.lua` - presenting.nvim slideshows (`:Presenting`, `,ns`); markdown slides split on `---` via treesitter (skips frontmatter, code fences, setext underlines)
    - `misc.lua` - Autopairs, matchup, yazi file manager; `pick_folder.lua` - custom folder picker
    - Per-plugin helpers: `lualine.lua`, `treesitter.lua`, `gitsigns.lua`, `oil.lua`, `todo-comments.lua`, `outline.lua`
 

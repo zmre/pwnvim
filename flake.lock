@@ -173,6 +173,22 @@
         "type": "github"
       }
     },
+    "presenting-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792936321,
+        "narHash": "sha256-7axVpL0rKMjn0tpV8dKUagROTxLUgM138aszmLXhWsg=",
+        "owner": "sotte",
+        "repo": "presenting.nvim",
+        "rev": "1b3cbf2ad1b1684a80f42bee368f2f1848aef6d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sotte",
+        "repo": "presenting.nvim",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agentic-nvim": "agentic-nvim",
@@ -185,6 +201,7 @@
         "nixpkgs": "nixpkgs",
         "nvim-surround-wk": "nvim-surround-wk",
         "nvim-treesitter-textobjects": "nvim-treesitter-textobjects",
+        "presenting-nvim": "presenting-nvim",
         "sidekick-nvim": "sidekick-nvim",
         "todo-comments-nvim": "todo-comments-nvim"
       }

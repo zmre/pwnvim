@@ -218,6 +218,9 @@ Use after an operator (`d`, `c`, `y`) or in visual mode. `a` = around, `i` = ins
 * `gt` turn url under cursor into titled link
 * `gf` (markdown) go to link under cursor: follows `[[wikilinks]]` via zk, falls back to classic `gf`
 * in open markdown note only
+  * `,ns` (or `:Presenting`) present the note as slides, split on `---` lines; starts on the slide under the cursor
+    * Frontmatter, `---` inside code fences, and setext heading underlines are not treated as separators
+    * In the slideshow: `n`/`<CR>`/`<Space>`/`<Right>`/`<PageDown>` next, `p`/`<BS>`/`<Left>`/`<PageUp>` prev, `f`/`l` first/last, `q`/`<Esc>` quit
   * `,np` new peer note in same folder as this one
   * `,nl` show outbound links
   * `,nr` show reference (inbound) links

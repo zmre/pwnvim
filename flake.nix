@@ -50,6 +50,9 @@
     # LSP for hledger/ledger journals (account/payee completion, diagnostics, formatting)
     hledger-lsp.url = "github:juev/hledger-lsp";
     hledger-lsp.flake = false;
+    # Slide presentations from markdown buffers (not in nixpkgs). See pwnvim/plugins/presenting.lua
+    presenting-nvim.url = "github:sotte/presenting.nvim";
+    presenting-nvim.flake = false;
     # TODO: Remove once https://github.com/zk-org/zk/pull/745 is merged & released.
     # Builds zk from the PR branch so absolute (leading-slash) links resolve against
     # the notebook root instead of reporting bogus broken-link diagnostics.
@@ -142,6 +145,11 @@
                   name = "agentic.nvim";
                   pname = "agentic.nvim";
                   src = inputs.agentic-nvim;
+                };
+                presenting-nvim = super.vimUtils.buildVimPlugin {
+                  name = "presenting.nvim";
+                  pname = "presenting.nvim";
+                  src = inputs.presenting-nvim;
                 };
               };
           })
@@ -345,6 +353,7 @@
         crates-nvim # inline intelligence for Cargo.toml
         todo-comments-nvim # highlight comments like NOTE
         render-markdown-nvim # prettier markdown files
+        presenting-nvim # markdown slideshows (:Presenting / ,ns); loaded on first use
       ];
     in rec {
       # Validation checks for the configuration

@@ -14,6 +14,11 @@ end
 M.setup = function(ev)
   -- local bufnr = vim.api.nvim_get_current_buf()
   local bufnr = ev.buf
+  -- presenting.nvim slide buffers: render only, skip note-editing setup (spell, mappings, ...)
+  if vim.b[bufnr].pwnvim_presenting then
+    if pcall(require, 'render-markdown') then require('render-markdown').buf_enable() end
+    return
+  end
   vim.g.joinspaces = true
   vim.wo.number = false
   vim.wo.relativenumber = false
@@ -201,6 +206,7 @@ M.setupmappings = function(bufnr)
   mapnlocal("gf", require('pwnvim.markdown').followLink, "Go to link/file under cursor")
   mapnlocal("gt", require('pwnvim.markdown').transformUrlUnderCursorToMdLink, "Convert URL to link")
   mapnlocal("<leader>P", require('pwnvim.markdown').pasteUrl, "Paste URL as link")
+  mapnlocal("<leader>ns", require('pwnvim.plugins.presenting').toggle, "Present as slides (--- separated)")
   mapnlocal("<C-M-v>", require('pwnvim.markdown').pasteUrl, "Paste URL as link")
   if vim.fn.has('mac') == 1 then
     mapnlocal("<leader>nim", require('pwnvim.markdown').pasteMailLinks, "Insert links to selected Mail messages")
