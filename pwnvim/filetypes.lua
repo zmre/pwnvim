@@ -6,6 +6,7 @@ M.config = function()
   vim.filetype.add({
     extension = {
       journal = "ledger",
+      j = "ledger",
       hledger = "ledger",
       ledger = "ledger",
       prices = "ledger",
