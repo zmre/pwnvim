@@ -168,7 +168,10 @@ HEALTH_OUTPUT=$(mktemp)
 info "Running checkhealth (this may take a moment)..."
 
 # Run checkhealth and capture output
-$NVIM_CMD --headless -c "checkhealth" -c "w! $HEALTH_OUTPUT" -c "qa!" 2>/dev/null || true
+# nvim 0.13+ runs checkhealth async; it sets filetype=checkhealth when done
+$NVIM_CMD --headless -c "checkhealth" \
+  -c "lua vim.wait(120000, function() return vim.bo.filetype == 'checkhealth' end, 100)" \
+  -c "w! $HEALTH_OUTPUT" -c "qa!" 2>/dev/null || true
 
 if [ -f "$HEALTH_OUTPUT" ] && [ -s "$HEALTH_OUTPUT" ]; then
   # Known issues to ignore (providers we don't use, headless limitations)

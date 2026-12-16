@@ -199,7 +199,8 @@ return function()
       update_debounce = 50,
       update_events = {
         buf = {
-          'BufModifiedSet',
+          -- nvim 0.13 removed BufModifiedSet; OptionSet+pattern replaces it
+          { event = 'OptionSet', pattern = 'modified' },
           'FileChangedShellPost',
           'TextChanged',
           --'ModeChanged', -- Don't know why modechanged is needed
