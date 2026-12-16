@@ -199,8 +199,7 @@ return function()
       update_debounce = 50,
       update_events = {
         buf = {
-          -- nvim 0.13 removed BufModifiedSet; OptionSet+pattern replaces it
-          { event = 'OptionSet', pattern = 'modified' },
+          -- 'modified' changes handled by our own OptionSet autocmd below
           'FileChangedShellPost',
           'TextChanged',
           --'ModeChanged', -- Don't know why modechanged is needed
@@ -224,5 +223,18 @@ return function()
         end,
       }
     }
+  })
+
+  -- nvim 0.13 removed BufModifiedSet in favor of OptionSet+pattern=modified,
+  -- but that OptionSet is deferred and passes args.buf=0, so dropbar's own
+  -- handler (exec('update', {buf = args.buf})) finds no bar and the [+] /
+  -- dirty filename never refreshes after save. Use the current buffer instead.
+  vim.api.nvim_create_autocmd("OptionSet", {
+    group = vim.api.nvim_create_augroup("PwnvimDropbarModified", { clear = true }),
+    pattern = "modified",
+    callback = function()
+      require("dropbar.utils.bar").exec("update", { buf = vim.api.nvim_get_current_buf() })
+    end,
+    desc = "Refresh dropbar when buffer modified flag changes",
   })
 end -- UI setup
